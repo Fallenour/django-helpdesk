@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}Helpdesk</title>
+  <style>
+    :root{
+      --bg:#0b1220; --panel:#0f1a2e; --panel2:#0c1628; --text:#e7eefc; --muted:#9fb0d0;
+      --line:rgba(255,255,255,.08); --accent:#6aa6ff; --good:#61d095; --warn:#ffd166; --bad:#ff5c7a;
+      --radius:14px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    body{ margin:0; background:radial-gradient(1200px 800px at 20% 10%, rgba(106,166,255,.12), transparent 55%),
+                         radial-gradient(1000px 700px at 80% 0%, rgba(97,208,149,.10), transparent 50%),
+                         var(--bg); color:var(--text); }
+    a{ color:inherit; text-decoration:none; }
+    .shell{ display:grid; grid-template-rows:auto 1fr; min-height:100vh; }
+    .topbar{ position:sticky; top:0; z-index:20; background:rgba(11,18,32,.78); backdrop-filter: blur(10px);
+             border-bottom:1px solid var(--line); }
+    .content{ display:grid; grid-template-columns: 280px 1fr; gap:16px; padding:16px; max-width:1400px; margin:0 auto; width:100%; box-sizing:border-box; }
+    .card{ background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+           border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    .main{ padding:16px; }
+    .muted{ color:var(--muted); }
+    .pill{ display:inline-flex; gap:8px; align-items:center; padding:6px 10px; border:1px solid var(--line);
+           border-radius:999px; background:rgba(255,255,255,.03); }
+    .h1{ font-size:20px; margin:0 0 8px; }
+    .sub{ font-size:13px; color:var(--muted); margin:0 0 14px; }
+    @media (max-width: 980px){
+      .content{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      {% include "helpdesk/layout/_topbar.html" %}
+    </div>
+
+    <div class="content">
+      {% include "helpdesk/layout/_sidebar.html" %}
+
+      <main class="card main">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+</body>
+</html>
